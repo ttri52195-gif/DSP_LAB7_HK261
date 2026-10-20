@@ -1,0 +1,17 @@
+clc;clear;
+x=rand(1,126);g=rand(1,126);
+y1=conv(x,g);
+X=fft([x zeros(1,120)]);G=fft([g zeros(1,120)]);
+y2=real(ifft(X.*G));
+X=fft([x zeros(1,125)]);G=fft([g zeros(1,125)]);
+y3=real(ifft(X.*G));
+X=fft([x zeros(1,130)]);G=fft([g zeros(1,130)]);
+y4=real(ifft(X.*G));
+mprintf("PP2: N=%d, sai so=%g\n",length(y2),max(abs(y2-y1(1:246))));
+mprintf("PP3: N=%d, sai so=%g\n",length(y3),max(abs(y3-y1)));
+mprintf("PP4: N=%d, sai so=%g, max|y4(252:256)|=%g\n",length(y4),max(abs(y4(1:251)-y1)),max(abs(y4(252:256))));
+K=2000;
+tic();for i=1:K,y=conv(x,g);end;t1=toc();
+tic();for i=1:K,y=ifft(fft([x zeros(1,125)]).*fft([g zeros(1,125)]));end;t3=toc();
+tic();for i=1:K,y=ifft(fft([x zeros(1,130)]).*fft([g zeros(1,130)]));end;t4=toc();
+mprintf("Thoi gian %d lan: PP1=%.4fs  PP3=%.4fs  PP4=%.4fs\n",K,t1,t3,t4);

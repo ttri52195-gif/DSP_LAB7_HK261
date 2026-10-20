@@ -1,0 +1,11 @@
+clc;clear;close;
+N=20;n=0:N-1;
+x=sin(2*%pi*2*n/N);
+X=fft(x);
+disp(round(X*1000)/1000);
+subplot(211)
+plot2d3(n,x,style=2,rect=[-1,-1.2,N,1.2]);xgrid();
+xtitle("x(n)","n","")
+subplot(212)
+plot2d3(n,abs(X),style=2,rect=[-1,0,N,12]);xgrid();
+xtitle("|X(k)|","k","")
